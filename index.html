@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#0b0f17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Patch Protocol" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Nicotine Patch Protocol</title>
+  <title>Patch Protocol</title>
 
   <style>
     /* =========================================================
        DESIGN TOKENS & RESET (Zero External Dependencies)
        ========================================================= */
     :root {
-      --bg: #0b1120;
-      --bg-elevated: #0f172a;
-      --card: #131c31;
-      --card-hover: #18233c;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.26);
+      --bg: #0b0f17;
+      --bg-elevated: #0f1623;
+      --card: #131b2b;
+      --card-hover: #192438;
+      --border: #1e293b;
+      --border-strong: #334155;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
       --teal: #2dd4bf;
+      --teal-dark: #14b8a6;
       --teal-soft: rgba(45, 212, 191, 0.14);
       --teal-border: rgba(45, 212, 191, 0.42);
       --indigo: #818cf8;
@@ -58,7 +59,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
       color: inherit;
     }
@@ -79,7 +80,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.88);
+      background: rgba(11, 15, 23, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -187,7 +188,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 15, 23, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
@@ -234,7 +235,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
     }
 
     .card-header {
@@ -253,6 +254,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .card-sub {
@@ -294,7 +296,7 @@
       width: 100%;
       padding: 13px 16px;
       border-radius: var(--radius-md);
-      background: var(--teal);
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
       color: #042f2e;
       font-size: 14px;
       font-weight: 700;
@@ -307,6 +309,23 @@
 
     .btn-primary:hover { opacity: 0.92; }
     .btn-primary:active { transform: scale(0.98); }
+
+    .btn-amber {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--amber);
+      color: #1c1917;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-amber:active { transform: scale(0.98); }
 
     .btn-secondary {
       width: 100%;
@@ -327,6 +346,27 @@
     .btn-secondary:hover { background: var(--card-hover); }
     .btn-secondary:active { transform: scale(0.98); }
 
+    .small-pill-btn {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .small-pill-btn:hover { color: var(--text); }
+    .small-pill-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
     /* =========================================================
        TAB 1: TODAY DASHBOARD
        ========================================================= */
@@ -335,6 +375,12 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 14px;
+    }
+
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .stat-box {
@@ -360,6 +406,8 @@
     }
 
     .stat-val.teal { color: var(--teal); }
+    .stat-val.amber { color: var(--amber); }
+
     .stat-meta {
       font-size: 11px;
       color: var(--text-dim);
@@ -415,6 +463,20 @@
       background: var(--teal-soft);
       border-color: var(--teal-border);
       color: var(--teal);
+    }
+
+    /* Trigger Breakdown Preview */
+    .trigger-preview {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trigger-bars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
     }
 
     /* Patch Site Rotator */
@@ -493,6 +555,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .toggle-2col {
@@ -532,6 +595,21 @@
       margin-bottom: 10px;
     }
 
+    .sleep-compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sleep-compare-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
     .sleep-history-item {
       display: flex;
       align-items: center;
@@ -545,26 +623,27 @@
     }
 
     /* =========================================================
-       TAB 2: BREATHE (3-MINUTE CRAVING SURF)
+       TAB 2: BREATHE (BOX, 4-7-8, HORMESIS + AUDIO)
        ========================================================= */
-    .mode-switch {
+    .mode-switch-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       background: var(--bg-elevated);
       padding: 4px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mode-btn {
-      padding: 9px 8px;
+      padding: 9px 4px;
       border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-muted);
       transition: all 0.15s;
+      text-align: center;
     }
 
     .mode-btn.active {
@@ -573,12 +652,27 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
+    .hormesis-hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hormesis-hud-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
+    }
+
     .breath-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 22px 0 18px;
+      padding: 16px 0 14px;
     }
 
     .breath-ring {
@@ -597,13 +691,19 @@
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      background: rgba(45, 212, 191, 0.22);
+      background: rgba(45, 212, 191, 0.2);
       border: 2px solid var(--teal);
-      box-shadow: 0 0 36px rgba(45, 212, 191, 0.35);
+      box-shadow: 0 0 36px rgba(45, 212, 191, 0.32);
       transform: scale(1);
-      transition-property: transform, box-shadow;
+      transition-property: transform, box-shadow, border-color, background-color;
       transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
       will-change: transform;
+    }
+
+    .breath-circle.hold-mode {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.18);
+      box-shadow: 0 0 36px rgba(245, 158, 11, 0.3);
     }
 
     .breath-overlay {
@@ -615,10 +715,11 @@
       justify-content: center;
       pointer-events: none;
       text-align: center;
+      padding: 12px;
     }
 
     .breath-phase {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.01em;
@@ -631,11 +732,34 @@
       margin-top: 2px;
     }
 
+    .milestone-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .milestone-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      transition: all 0.25s;
+    }
+
+    .milestone-pill.reached {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
     .timer-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .timer-display {
@@ -646,17 +770,66 @@
       color: var(--text);
     }
 
-    .small-pill-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
+    /* Audio Controls Panel */
+    .audio-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audio-toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .audio-btn {
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
       background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s;
     }
 
-    .small-pill-btn:hover { color: var(--text); }
+    .audio-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .audio-btn.active-indigo {
+      background: var(--indigo-soft);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .volume-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--teal);
+      margin: 0;
+    }
 
     .decoy-list {
       display: flex;
@@ -698,7 +871,7 @@
     .celebration-banner.show { display: block; }
 
     /* =========================================================
-       TAB 3: JOURNAL
+       TAB 3: JOURNAL & CHIPS
        ========================================================= */
     .chip-wrap {
       display: flex;
@@ -732,18 +905,19 @@
     }
 
     .prompt-btn {
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       background: var(--indigo-soft);
       border: 1px solid rgba(129, 140, 248, 0.3);
       color: #c7d2fe;
       font-size: 11px;
       font-weight: 600;
+      text-align: left;
     }
 
     .prompt-btn:hover { background: rgba(129, 140, 248, 0.24); }
 
-    .text-input, .text-area {
+    .text-input, .text-area, .select-input {
       width: 100%;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
@@ -755,7 +929,7 @@
       transition: border-color 0.15s;
     }
 
-    .text-input:focus, .text-area:focus {
+    .text-input:focus, .text-area:focus, .select-input:focus {
       border-color: var(--teal);
     }
 
@@ -837,7 +1011,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       overflow: hidden;
-      max-height: 85vh;
+      max-height: 86vh;
       display: flex;
       flex-direction: column;
     }
@@ -857,18 +1031,6 @@
       flex-direction: column;
       gap: 16px;
     }
-
-    .tip-card {
-      background: rgba(129, 140, 248, 0.08);
-      border: 1px solid rgba(129, 140, 248, 0.28);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-
-    .tip-card strong { color: #e0e7ff; }
 
     .toast {
       position: fixed;
@@ -916,7 +1078,7 @@
       </div>
 
       <div class="header-right">
-        <div id="header-badge" class="header-badge">Day 1 • 21mg</div>
+        <div id="header-badge" class="header-badge">Starts Tmrw • 21mg</div>
         <button id="open-settings-btn" class="icon-btn" aria-label="Settings and Backup">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
@@ -935,12 +1097,12 @@
     <!-- ==================== TAB 1: TODAY ==================== -->
     <section id="tab-today" class="tab-view active" aria-label="Today Dashboard">
 
-      <!-- 3-Step Progress Card -->
+      <!-- 3-Step Protocol Card -->
       <div class="card">
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">Protocol</div>
-            <div id="stat-day" class="stat-val">Day 1</div>
+            <div id="stat-day" class="stat-val">Starts Tmrw</div>
             <div id="stat-start-sub" class="stat-meta">Starts Dec 4</div>
           </div>
           <div class="stat-box">
@@ -963,6 +1125,38 @@
           <button class="step-btn" data-step="1"><span>Step 1</span><span>21mg</span></button>
           <button class="step-btn" data-step="2"><span>Step 2</span><span>14mg</span></button>
           <button class="step-btn" data-step="3"><span>Step 3</span><span>7mg</span></button>
+        </div>
+      </div>
+
+      <!-- NEW: Cash Saved & Pouches Dodged Card -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <div>
+            <h2 class="card-title">Cash Saved &amp; Pouches Dodged</h2>
+            <p id="roi-sub-label" class="card-sub">$6.00/tin • 15 pouches/day</p>
+          </div>
+          <button id="roi-edit-btn" class="small-pill-btn">Edit</button>
+        </div>
+
+        <div class="stats-grid-2">
+          <div class="stat-box">
+            <div class="stat-label">Money Saved</div>
+            <div id="roi-money" class="stat-val teal">$0.00</div>
+            <div id="roi-money-sub" class="stat-meta">Live protocol ROI</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Pouches Dodged</div>
+            <div id="roi-pouches" class="stat-val amber">0</div>
+            <div id="roi-pouches-sub" class="stat-meta">0.0 tins skipped</div>
+          </div>
+        </div>
+
+        <div id="trigger-preview-box" class="trigger-preview hidden">
+          <div class="sub-label" style="margin-bottom: 0;">
+            <span>Top Craving Triggers</span>
+            <span style="color: var(--teal); text-transform: none; font-weight: 600;">Logged Wins</span>
+          </div>
+          <div id="trigger-preview-bars" class="trigger-bars"></div>
         </div>
       </div>
 
@@ -989,7 +1183,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Sleep Guard <span class="pill-badge amber">21mg Tip</span></h2>
-            <p class="card-sub">Track overnight vs. bedtime removal to protect your sleep.</p>
+            <p class="card-sub">Compare bedtime removal vs. overnight wear.</p>
           </div>
         </div>
 
@@ -999,8 +1193,8 @@
             <span id="sleep-strat-status" style="color: var(--amber); font-weight: 600;"></span>
           </div>
           <div class="toggle-2col">
-            <button id="btn-strat-removed" class="choice-btn">Removed before bed</button>
-            <button id="btn-strat-overnight" class="choice-btn">Worn overnight</button>
+            <button id="btn-strat-removed" class="choice-btn">Pulled Before Bed</button>
+            <button id="btn-strat-overnight" class="choice-btn">Wore Overnight</button>
           </div>
         </div>
 
@@ -1026,10 +1220,22 @@
         </div>
 
         <div style="margin-top: 12px;">
-          <div class="sub-label" style="margin-bottom: 4px;">
-            <span>Recent Sleep History</span>
+          <div class="sub-label" style="margin-bottom: 6px;">
+            <span>Sleep Quality Comparison</span>
             <span id="sleep-summary-insight" style="color: var(--teal); text-transform: none; font-weight: 600;"></span>
           </div>
+
+          <div class="sleep-compare-box">
+            <div class="sleep-compare-pill">
+              <div style="color: var(--text-muted); font-weight: 600;">Pulled Before Bed</div>
+              <div id="sleep-avg-pulled" style="font-size: 15px; font-weight: 800; color: var(--amber); margin-top: 2px;">—</div>
+            </div>
+            <div class="sleep-compare-pill">
+              <div style="color: var(--text-muted); font-weight: 600;">Wore Overnight</div>
+              <div id="sleep-avg-overnight" style="font-size: 15px; font-weight: 800; color: var(--teal); margin-top: 2px;">—</div>
+            </div>
+          </div>
+
           <div id="sleep-history-list"></div>
         </div>
       </div>
@@ -1040,19 +1246,37 @@
     <section id="tab-breathe" class="tab-view" aria-label="Breathe Craving Surf">
 
       <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="margin-bottom: 10px;">
           <div>
-            <h2 class="card-title">3-Minute Craving Surf</h2>
-            <p class="card-sub">Urges peak and fade in ~3 mins. Breathe through the wave.</p>
+            <h2 class="card-title">Breathwork &amp; Craving Surf</h2>
+            <p id="breath-subtitle" class="card-sub">Urges peak and fade in ~3 mins. Breathe through the wave.</p>
           </div>
-          <button id="audio-toggle-btn" class="small-pill-btn" aria-label="Toggle phase chime">🔇 Muted</button>
         </div>
 
-        <div class="mode-switch">
-          <button class="mode-btn active" data-mode="box">Box Breathing (4-4-4-4)</button>
-          <button class="mode-btn" data-mode="downshift">Downshift (4-7-8)</button>
+        <!-- 3-Preset Mode Selector -->
+        <div class="mode-switch-3">
+          <button class="mode-btn active" data-mode="box">Box (4-4-4-4)</button>
+          <button class="mode-btn" data-mode="downshift">4-7-8</button>
+          <button class="mode-btn" data-mode="hormesis">Hormesis</button>
         </div>
 
+        <!-- Hormesis HUD (Visible only in Hormesis mode) -->
+        <div id="hormesis-hud" class="hormesis-hud hidden">
+          <div class="hormesis-hud-item">
+            <div class="stat-label">Round</div>
+            <div id="hormesis-round" style="font-size: 15px; font-weight: 800; color: var(--teal);">1 / 3</div>
+          </div>
+          <div class="hormesis-hud-item">
+            <div class="stat-label">Breath</div>
+            <div id="hormesis-breath" style="font-size: 15px; font-weight: 800;">0 / 30</div>
+          </div>
+          <div class="hormesis-hud-item">
+            <div class="stat-label">Best Hold</div>
+            <div id="hormesis-best" style="font-size: 15px; font-weight: 800; color: var(--amber);">—</div>
+          </div>
+        </div>
+
+        <!-- Animated Breathing Pacer -->
         <div class="breath-stage">
           <div class="breath-ring">
             <div id="breath-circle" class="breath-circle"></div>
@@ -1062,14 +1286,47 @@
             </div>
           </div>
 
+          <!-- Hold Milestones (Hormesis Hold Phase) -->
+          <div id="hormesis-milestones" class="milestone-row hidden">
+            <span id="ms-60" class="milestone-pill">60s Mark</span>
+            <span id="ms-120" class="milestone-pill">120s Mark</span>
+          </div>
+
+          <!-- Timer & Controls -->
           <div class="timer-row">
             <div id="surf-timer" class="timer-display">03:00</div>
-            <button id="surf-start-btn" class="small-pill-btn" style="background: var(--teal); color: #042f2e; border-color: var(--teal); font-weight: 700;">Start</button>
-            <button id="surf-reset-btn" class="small-pill-btn">Reset</button>
+            <button id="surf-start-btn" class="small-pill-btn" style="background: var(--teal); color: #042f2e; border-color: var(--teal); font-weight: 700; padding: 8px 14px;">Start</button>
+            <button id="surf-reset-btn" class="small-pill-btn" style="padding: 8px 12px;">Reset</button>
+          </div>
+
+          <!-- Prominent End Hold Button (Hormesis Hold Phase) -->
+          <div id="hormesis-hold-action" class="hidden" style="width: 100%; margin-top: 14px;">
+            <button id="end-hold-btn" class="btn-amber">End Hold → 15s Recovery Breath</button>
+          </div>
+        </div>
+
+        <!-- Pure Web Audio Controls Row -->
+        <div class="audio-panel">
+          <div class="audio-toggles">
+            <button id="commute-audio-btn" class="audio-btn">
+              <span>🎧 Eyes-Free Commute</span>
+              <span id="commute-audio-status" style="font-size: 10px; opacity: 0.8;">Off • Glide Cues</span>
+            </button>
+            <button id="binaural-btn" class="audio-btn">
+              <span id="binaural-label">〰️ Binaural (4Hz)</span>
+              <span id="binaural-status" style="font-size: 10px; opacity: 0.8;">Off • Headphones</span>
+            </button>
+          </div>
+
+          <div id="binaural-vol-row" class="volume-row hidden">
+            <span>Drone Vol</span>
+            <input id="binaural-vol-slider" type="range" min="0.01" max="0.25" step="0.01" value="0.08" />
+            <span id="binaural-hz-badge" class="pill-badge indigo" style="padding: 2px 7px; font-size: 10px;">Headphones</span>
           </div>
         </div>
       </div>
 
+      <!-- Physical Decoy Checklist -->
       <div class="card">
         <div class="card-header" style="margin-bottom: 10px;">
           <div>
@@ -1081,20 +1338,30 @@
         <div class="decoy-list">
           <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Pop a mint</span></label>
           <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Drink cold water</span></label>
-          <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Drop shoulders &amp; unclench jaw</span></label>
-          <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Change rooms / move</span></label>
+          <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Unclench jaw &amp; shoulders</span></label>
+          <label class="decoy-item"><input type="checkbox" class="decoy-cb" /><span>Walk / change rooms</span></label>
+        </div>
+      </div>
+
+      <!-- Craving Win Logger with Shift-Specific Trigger Tags -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom: 8px;">
+          <div>
+            <h2 class="card-title">Log Craving Crushed</h2>
+            <p class="card-sub">Tag when it hit so you can spot patterns.</p>
+          </div>
         </div>
 
-        <div style="margin-top: 14px;">
-          <button id="log-craving-btn" class="btn-primary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            Log Craving Crushed (+1 Win)
-          </button>
-        </div>
+        <div id="craving-trigger-chips" class="chip-wrap"></div>
+
+        <button id="log-craving-btn" class="btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Craving Crushed (+1)
+        </button>
 
         <div id="celebration-banner" class="celebration-banner">
           <div style="font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 6px;">Craving crushed! That wave is behind you.</div>
-          <button id="quick-journal-btn" class="small-pill-btn" style="background: var(--card); color: var(--text);">Jot a quick note in Journal →</button>
+          <button id="quick-journal-btn" class="small-pill-btn" style="background: var(--card); color: var(--text);">Jot Journal Note →</button>
         </div>
       </div>
 
@@ -1112,14 +1379,14 @@
           </div>
         </div>
 
-        <div class="sub-label" style="margin-bottom: 6px;">Mood &amp; Context</div>
+        <div class="sub-label" style="margin-bottom: 6px;">Mood &amp; Shift Context</div>
         <div id="journal-chip-selector" class="chip-wrap"></div>
 
-        <div class="sub-label" style="margin-bottom: 6px;">Optional Prompts (tap to insert)</div>
+        <div class="sub-label" style="margin-bottom: 6px;">Quick Prompts (tap to insert)</div>
         <div class="prompt-wrap">
-          <button type="button" class="prompt-btn" data-prompt="What triggered the urge? ">What triggered the urge?</button>
-          <button type="button" class="prompt-btn" data-prompt="How did sleep feel? ">How did sleep feel?</button>
-          <button type="button" class="prompt-btn" data-prompt="What kept me grounded? ">What kept me grounded?</button>
+          <button type="button" class="prompt-btn" data-prompt="How did the patch feel during the afternoon wall? ">Afternoon wall check-in</button>
+          <button type="button" class="prompt-btn" data-prompt="Sleep &amp; dream check-in: ">Sleep &amp; dream check-in</button>
+          <button type="button" class="prompt-btn" data-prompt="What broke the craving? ">What broke the craving?</button>
         </div>
 
         <textarea id="journal-textarea" class="text-area" placeholder="Write a quick note about how you're feeling..."></textarea>
@@ -1134,7 +1401,10 @@
             <h2 class="card-title">Journal Feed</h2>
             <p id="journal-count-label" class="card-sub">0 entries</p>
           </div>
-          <button id="download-md-btn" class="small-pill-btn" style="color: var(--teal); border-color: var(--teal-border);">Download (.md)</button>
+          <div style="display: flex; gap: 6px; flex-shrink: 0;">
+            <button id="copy-md-btn" class="small-pill-btn" style="color: var(--teal); border-color: var(--teal-border);">Copy .md</button>
+            <button id="download-md-btn" class="small-pill-btn">Download (.md)</button>
+          </div>
         </div>
 
         <input id="journal-search" type="search" class="text-input" placeholder="Search notes or tags..." style="margin-bottom: 10px;" />
@@ -1196,8 +1466,32 @@
       <div class="modal-body">
         <!-- Start Date -->
         <div>
-          <label for="settings-start-date" class="sub-label">Quit Start Date</label>
+          <label for="settings-start-date" class="sub-label">Protocol Start Date</label>
           <input type="date" id="settings-start-date" class="text-input" />
+        </div>
+
+        <!-- ROI Settings -->
+        <div>
+          <div class="sub-label">ROI Settings (Cash &amp; Pouches)</div>
+          <div class="toggle-2col">
+            <div>
+              <label for="settings-cost-tin" style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Cost per Tin ($)</label>
+              <input type="number" id="settings-cost-tin" class="text-input" min="0" step="0.25" value="6.00" />
+            </div>
+            <div>
+              <label for="settings-pouches-day" style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Pouches / Day</label>
+              <input type="number" id="settings-pouches-day" class="text-input" min="1" step="1" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Binaural Offset Selector -->
+        <div>
+          <label for="settings-binaural-hz" class="sub-label">Binaural Drone Offset</label>
+          <select id="settings-binaural-hz" class="select-input">
+            <option value="4">4Hz Theta (Deep Calm)</option>
+            <option value="6">6Hz Theta (Focus / Meditative)</option>
+          </select>
         </div>
 
         <!-- Backup / Restore -->
@@ -1210,14 +1504,6 @@
               <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
             </label>
           </div>
-        </div>
-
-        <!-- Install on Phone Tip -->
-        <div class="tip-card">
-          <strong>Install on Your Phone (Full-Screen App):</strong><br/>
-          1. Save this single HTML file and upload it to a free HTTPS host like <strong>Netlify Drop</strong> (app.netlify.com/drop) or <strong>GitHub Pages</strong>.<br/>
-          2. Open your link on your phone (Chrome on Android or Safari on iPhone).<br/>
-          3. Tap the browser menu and choose <strong>"Add to Home screen"</strong> — it will launch full-screen with its own icon.
         </div>
 
         <!-- Reset Data -->
@@ -1250,10 +1536,9 @@
          --------------------------------------------------------- */
       function injectPwaManifest() {
         try {
-          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b1120"/><rect x="44" y="44" width="424" height="424" rx="88" fill="#131c31" stroke="#2dd4bf" stroke-width="18"/><path d="M256 122l116 44v96c0 82-50 132-116 158-66-26-116-76-116-158v-96l116-44z" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linejoin="round"/><path d="M210 262l34 34 64-72" fill="none" stroke="#2dd4bf" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0f17"/><rect x="44" y="44" width="424" height="424" rx="88" fill="#131b2b" stroke="#2dd4bf" stroke-width="18"/><path d="M256 122l116 44v96c0 82-50 132-116 158-66-26-116-76-116-158v-96l116-44z" fill="none" stroke="#2dd4bf" stroke-width="24" stroke-linejoin="round"/><path d="M210 262l34 34 64-72" fill="none" stroke="#2dd4bf" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
           const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
-          // Apple touch icon
           const appleLink = document.createElement('link');
           appleLink.rel = 'apple-touch-icon';
           appleLink.href = iconDataUrl;
@@ -1262,11 +1547,11 @@
           const manifest = {
             name: 'Nicotine Patch Protocol',
             short_name: 'Patch Protocol',
-            description: '3-Step Nicotine Patch Tracker, Craving Surf Breathwork & Journal',
+            description: '3-Step Nicotine Patch Tracker, Hormesis & Craving Surf Breathwork, and Journal',
             start_url: '.',
             display: 'standalone',
-            background_color: '#0b1120',
-            theme_color: '#0b1120',
+            background_color: '#0b0f17',
+            theme_color: '#0b0f17',
             orientation: 'portrait',
             icons: [
               { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
@@ -1281,13 +1566,13 @@
           link.href = manifestUrl;
           document.head.appendChild(link);
         } catch (err) {
-          // Safe fallback if Blob URLs are restricted
+          // Graceful fallback
         }
       }
       injectPwaManifest();
 
       /* ---------------------------------------------------------
-         2. CONSTANTS & STATE MANAGEMENT
+         2. CONSTANTS & STATE MANAGEMENT (v1 Compatible)
          --------------------------------------------------------- */
       const STORAGE_KEY = 'nicotine_patch_protocol_v1';
 
@@ -1306,20 +1591,29 @@
         { id: 'right_shoulder', label: 'Right Shoulder' }
       ];
 
+      const CRAVING_TRIGGERS = [
+        'Commute', 'Morning Break', 'Afternoon Wall',
+        'Wind-Down', 'After Meal', 'Stress'
+      ];
+
       const JOURNAL_TAGS = [
-        'Steady', 'Restless', 'Craving Passed', 'Good Sleep',
-        'Vivid Dreams', 'Clear-Headed', 'Wired', 'Grateful'
+        'Commute', 'Morning Break', 'Afternoon Wall', 'Wind-Down',
+        'Craving', 'Sleep / Dreams', 'Win', 'Rough Patch'
       ];
 
       function getDefaultState() {
         return {
           startDate: '2026-12-04',
           currentStep: 1,
+          costPerTin: 6.00,
+          pouchesPerDay: 15,
+          binauralOffsetHz: 4,
           cravingsCrushed: 0,
-          cravingLogs: [],
-          patchLogs: {},   // { 'YYYY-MM-DD': { site, appliedAt, sleepStrategy } }
-          sleepLogs: [],   // [{ date, quality (1-5), vividDreams (bool), strategy }]
-          journalEntries: [] // [{ id, createdAt, dateStr, dayLabel, stepMg, tags[], text }]
+          cravingLogs: [],     // [{ at, trigger }]
+          hormesisBestHold: 0, // seconds
+          patchLogs: {},       // { 'YYYY-MM-DD': { site, appliedAt, sleepStrategy } }
+          sleepLogs: [],       // [{ date, quality (1-5), vividDreams (bool), strategy }]
+          journalEntries: []   // [{ id, createdAt, dateLabel, dayLabel, stepMg, tags[], text }]
         };
       }
 
@@ -1331,6 +1625,10 @@
           return {
             ...getDefaultState(),
             ...parsed,
+            costPerTin: typeof parsed.costPerTin === 'number' ? parsed.costPerTin : 6.00,
+            pouchesPerDay: typeof parsed.pouchesPerDay === 'number' ? parsed.pouchesPerDay : 15,
+            binauralOffsetHz: parsed.binauralOffsetHz === 6 ? 6 : 4,
+            hormesisBestHold: typeof parsed.hormesisBestHold === 'number' ? parsed.hormesisBestHold : 0,
             patchLogs: parsed.patchLogs || {},
             sleepLogs: Array.isArray(parsed.sleepLogs) ? parsed.sleepLogs : [],
             cravingLogs: Array.isArray(parsed.cravingLogs) ? parsed.cravingLogs : [],
@@ -1353,6 +1651,8 @@
       let activeTab = 'today';
       let selectedSiteId = null;
       let draftSleep = { quality: 4, vividDreams: false };
+      let selectedCravingTrigger = 'Commute';
+      let lastCrushedTrigger = null;
       let selectedJournalTags = [];
       let journalFilterTag = 'ALL';
       let pendingDeleteId = null;
@@ -1379,6 +1679,12 @@
         return new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
       }
 
+      function formatMMSS(totalSec) {
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
       function getDayInfo() {
         const todayStr = getLocalDateStr(0);
         const [sy, sm, sd] = state.startDate.split('-').map(Number);
@@ -1386,12 +1692,14 @@
         const diff = Math.round((new Date(ty, tm - 1, td) - new Date(sy, sm - 1, sd)) / 86400000);
         if (diff < 0) {
           return {
+            daysActive: 0,
             short: diff === -1 ? 'Starts Tmrw' : `In ${Math.abs(diff)}d`,
             badge: diff === -1 ? 'Starts Tmrw' : `T-${Math.abs(diff)}d`,
             sub: `Starts ${formatShortDate(state.startDate)}`
           };
         }
         return {
+          daysActive: diff + 1,
           short: `Day ${diff + 1}`,
           badge: `Day ${diff + 1}`,
           sub: `Since ${formatShortDate(state.startDate)}`
@@ -1440,8 +1748,11 @@
          --------------------------------------------------------- */
       function renderAll() {
         renderProgress();
+        renderROI();
         renderPatchRotator();
         renderSleepGuard();
+        renderCravingTriggers();
+        renderBinauralLabels();
         renderJournal();
       }
 
@@ -1460,6 +1771,49 @@
         document.querySelectorAll('.step-btn').forEach((btn) => {
           btn.classList.toggle('active', Number(btn.dataset.step) === state.currentStep);
         });
+      }
+
+      function renderROI() {
+        const dayInfo = getDayInfo();
+        const cost = Number(state.costPerTin) || 6.0;
+        const pouchesPerDay = Number(state.pouchesPerDay) || 15;
+        const days = dayInfo.daysActive;
+
+        // Calculate fractional progress through today if active
+        let effectiveDays = days;
+        if (days > 0) {
+          const now = new Date();
+          const dayFrac = (now.getHours() * 60 + now.getMinutes()) / 1440;
+          effectiveDays = (days - 1) + Math.max(0.1, dayFrac);
+        }
+
+        const pouchesDodged = Math.round(effectiveDays * pouchesPerDay);
+        const tinsDodged = pouchesDodged / 15;
+        const moneySaved = tinsDodged * cost;
+
+        document.getElementById('roi-sub-label').textContent = `$${cost.toFixed(2)}/tin • ${pouchesPerDay} pouches/day`;
+        document.getElementById('roi-money').textContent = `$${moneySaved.toFixed(2)}`;
+        document.getElementById('roi-money-sub').textContent = days > 0 ? `Day ${days} live ROI` : 'Starts tomorrow';
+        document.getElementById('roi-pouches').textContent = pouchesDodged.toLocaleString();
+        document.getElementById('roi-pouches-sub').textContent = `${tinsDodged.toFixed(1)} tins skipped`;
+
+        // Trigger Breakdown Preview
+        const counts = {};
+        state.cravingLogs.forEach((log) => {
+          if (log.trigger) counts[log.trigger] = (counts[log.trigger] || 0) + 1;
+        });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const previewBox = document.getElementById('trigger-preview-box');
+        const previewBars = document.getElementById('trigger-preview-bars');
+
+        if (sorted.length > 0) {
+          previewBox.classList.remove('hidden');
+          previewBars.innerHTML = sorted.map(([trig, cnt]) =>
+            `<span class="pill-badge indigo" style="font-size: 11px;">${escapeHtml(trig)}: <strong>${cnt}</strong></span>`
+          ).join('');
+        } else {
+          previewBox.classList.add('hidden');
+        }
       }
 
       function getRecommendedSite(yesterdaySiteId) {
@@ -1534,24 +1888,36 @@
         btnRem.className = `choice-btn${todayStrategy === 'removed' ? ' active-amber' : ''}`;
         btnOver.className = `choice-btn${todayStrategy === 'overnight' ? ' active-teal' : ''}`;
         statusEl.textContent = todayStrategy === 'removed'
-          ? 'Removed for bed'
+          ? 'Pulled before bed'
           : todayStrategy === 'overnight'
           ? 'Wearing overnight'
           : '';
 
-        // Rating 1-5 buttons
         document.querySelectorAll('.sleep-rate-btn').forEach((btn) => {
           btn.className = `choice-btn sleep-rate-btn${Number(btn.dataset.rate) === draftSleep.quality ? ' active-teal' : ''}`;
         });
 
-        // Dreams buttons
         document.querySelectorAll('.dream-toggle-btn').forEach((btn) => {
           const isYes = btn.dataset.dreams === 'yes';
           const active = draftSleep.vividDreams === isYes;
           btn.className = `choice-btn dream-toggle-btn${active ? (isYes ? ' active-amber' : ' active-teal') : ''}`;
         });
 
-        // Sleep History & Mini Insight
+        // Running Averages: Pulled vs Overnight
+        const pulledLogs = state.sleepLogs.filter((x) => x.strategy === 'removed');
+        const overLogs = state.sleepLogs.filter((x) => x.strategy === 'overnight');
+
+        const avgPulledEl = document.getElementById('sleep-avg-pulled');
+        const avgOverEl = document.getElementById('sleep-avg-overnight');
+
+        avgPulledEl.textContent = pulledLogs.length
+          ? `${(pulledLogs.reduce((s, x) => s + Number(x.quality || 3), 0) / pulledLogs.length).toFixed(1)} / 5 (${pulledLogs.length})`
+          : 'No logs yet';
+
+        avgOverEl.textContent = overLogs.length
+          ? `${(overLogs.reduce((s, x) => s + Number(x.quality || 3), 0) / overLogs.length).toFixed(1)} / 5 (${overLogs.length})`
+          : 'No logs yet';
+
         const listEl = document.getElementById('sleep-history-list');
         const insightEl = document.getElementById('sleep-summary-insight');
         const recent = state.sleepLogs.slice(0, 5);
@@ -1562,11 +1928,11 @@
           return;
         }
 
-        const avg = (recent.reduce((sum, x) => sum + Number(x.quality || 3), 0) / recent.length).toFixed(1);
-        insightEl.textContent = `Avg ${avg}/5`;
+        const overallAvg = (state.sleepLogs.reduce((sum, x) => sum + Number(x.quality || 3), 0) / state.sleepLogs.length).toFixed(1);
+        insightEl.textContent = `Overall ${overallAvg}/5`;
 
         listEl.innerHTML = recent.map((item) => {
-          const stratText = item.strategy === 'removed' ? 'Removed' : 'Overnight';
+          const stratText = item.strategy === 'removed' ? 'Pulled' : 'Overnight';
           const dreamText = item.vividDreams
             ? `<span style="color: var(--amber);">Vivid dreams</span>`
             : `<span style="color: var(--text-muted);">Calm</span>`;
@@ -1585,70 +1951,262 @@
       }
 
       /* ---------------------------------------------------------
-         6. BREATHE TAB (3-MIN CRAVING SURF + WEB AUDIO)
+         6. WEB AUDIO ENGINE (EYES-FREE CUES + BINAURAL DRONE)
          --------------------------------------------------------- */
-      const BREATH_MODES = {
+      let audioCtx = null;
+      let commuteAudioOn = false;
+      let binauralOn = false;
+      let binauralNodes = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Eyes-Free Commute Audio Cues: rising glide, soft hold pulse, falling glide, completion chord
+      function playBreathCue(type, durationSec = 1.2) {
+        if (!commuteAudioOn) return;
+        try {
+          const ctx = ensureAudioCtx();
+          const now = ctx.currentTime;
+
+          if (type === 'inhale') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + Math.min(durationSec, 2.2));
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durationSec, 2.4));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + Math.min(durationSec, 2.5));
+          } else if (type === 'exhale') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(330, now);
+            osc.frequency.exponentialRampToValueAtTime(196, now + Math.min(durationSec, 2.4));
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.07, now + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durationSec, 2.6));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + Math.min(durationSec, 2.7));
+          } else if (type === 'hold') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(392, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.055, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.5);
+          } else if (type === 'complete') {
+            [261.63, 329.63, 392.0, 523.25].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.07);
+              gain.gain.setValueAtTime(0.001, now + i * 0.07);
+              gain.gain.linearRampToValueAtTime(0.05, now + i * 0.07 + 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.07 + 1.4);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + i * 0.07);
+              osc.stop(now + i * 0.07 + 1.45);
+            });
+          }
+        } catch {}
+      }
+
+      // Stereo Binaural Drone (200Hz Left, 200Hz + offset Right)
+      function startBinaural() {
+        try {
+          stopBinaural();
+          const ctx = ensureAudioCtx();
+          const masterGain = ctx.createGain();
+          const vol = parseFloat(document.getElementById('binaural-vol-slider').value) || 0.08;
+          masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.8);
+          masterGain.connect(ctx.destination);
+
+          const baseHz = 200;
+          const offsetHz = state.binauralOffsetHz || 4;
+
+          const oscL = ctx.createOscillator();
+          const oscR = ctx.createOscillator();
+          oscL.type = 'sine';
+          oscR.type = 'sine';
+          oscL.frequency.setValueAtTime(baseHz, ctx.currentTime);
+          oscR.frequency.setValueAtTime(baseHz + offsetHz, ctx.currentTime);
+
+          if (typeof ctx.createStereoPanner === 'function') {
+            const panL = ctx.createStereoPanner();
+            const panR = ctx.createStereoPanner();
+            panL.pan.setValueAtTime(-1, ctx.currentTime);
+            panR.pan.setValueAtTime(1, ctx.currentTime);
+            oscL.connect(panL);
+            oscR.connect(panR);
+            panL.connect(masterGain);
+            panR.connect(masterGain);
+          } else {
+            // Graceful fallback if StereoPannerNode unavailable
+            oscL.connect(masterGain);
+            oscR.connect(masterGain);
+          }
+
+          oscL.start();
+          oscR.start();
+          binauralNodes = { oscL, oscR, masterGain };
+        } catch (err) {
+          showToast('Audio unavailable on this device');
+        }
+      }
+
+      function stopBinaural() {
+        if (!binauralNodes) return;
+        try {
+          const { oscL, oscR, masterGain } = binauralNodes;
+          const now = audioCtx ? audioCtx.currentTime : 0;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
+          setTimeout(() => {
+            try { oscL.stop(); oscR.stop(); } catch {}
+          }, 280);
+        } catch {}
+        binauralNodes = null;
+      }
+
+      function renderBinauralLabels() {
+        const hz = state.binauralOffsetHz || 4;
+        document.getElementById('binaural-label').textContent = `〰️ Binaural (${hz}Hz)`;
+        document.getElementById('binaural-status').textContent = binauralOn ? 'On • Headphones' : 'Off • Headphones';
+        document.getElementById('binaural-btn').classList.toggle('active-indigo', binauralOn);
+        document.getElementById('binaural-vol-row').classList.toggle('hidden', !binauralOn);
+      }
+
+      /* ---------------------------------------------------------
+         7. BREATHE TAB ENGINE (BOX, 4-7-8, HORMESIS)
+         --------------------------------------------------------- */
+      const STANDARD_MODES = {
         box: [
-          { name: 'Inhale', sec: 4, scale: 1.55, freq: 329.6 },
-          { name: 'Hold',   sec: 4, scale: 1.55, freq: 392.0 },
-          { name: 'Exhale', sec: 4, scale: 0.88, freq: 261.6 },
-          { name: 'Hold',   sec: 4, scale: 0.88, freq: 293.7 }
+          { name: 'Inhale', type: 'inhale', sec: 4, scale: 1.55 },
+          { name: 'Hold',   type: 'hold',   sec: 4, scale: 1.55 },
+          { name: 'Exhale', type: 'exhale', sec: 4, scale: 0.88 },
+          { name: 'Hold',   type: 'hold',   sec: 4, scale: 0.88 }
         ],
         downshift: [
-          { name: 'Inhale', sec: 4, scale: 1.55, freq: 329.6 },
-          { name: 'Hold',   sec: 7, scale: 1.55, freq: 392.0 },
-          { name: 'Exhale', sec: 8, scale: 0.85, freq: 246.9 }
+          { name: 'Inhale', type: 'inhale', sec: 4, scale: 1.55 },
+          { name: 'Hold',   type: 'hold',   sec: 7, scale: 1.55 },
+          { name: 'Exhale', type: 'exhale', sec: 8, scale: 0.85 }
         ]
       };
 
       let breathMode = 'box';
       let surfRunning = false;
+      let surfInterval = null;
+
+      // Standard 3-min surf state
       let surfSecondsLeft = 180;
       let phaseIdx = 0;
       let phaseSecLeft = 4;
-      let surfInterval = null;
-      let audioOn = false;
-      let audioCtx = null;
 
-      function playChime(freq) {
-        if (!audioOn) return;
-        try {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AC();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.65);
-        } catch {}
+      // Hormesis state: 3 rounds of 30 cycles (2s in, 2s out) -> Breath-Hold Stopwatch -> 15s Recovery
+      let hormesis = {
+        round: 1,
+        maxRounds: 3,
+        stage: 'idle', // 'idle' | 'breathe' | 'hold' | 'recovery' | 'done'
+        breathCount: 0,
+        subPhase: 'inhale', // 'inhale' | 'exhale'
+        subSecLeft: 2,
+        holdElapsed: 0,
+        recoverySecLeft: 15
+      };
+
+      function updateHormesisHUD() {
+        document.getElementById('hormesis-round').textContent = `${hormesis.round} / ${hormesis.maxRounds}`;
+        document.getElementById('hormesis-breath').textContent = `${hormesis.breathCount} / 30`;
+        document.getElementById('hormesis-best').textContent = state.hormesisBestHold > 0
+          ? formatMMSS(state.hormesisBestHold)
+          : '—';
       }
 
-      function updateSurfTimerUI() {
-        const m = String(Math.floor(surfSecondsLeft / 60)).padStart(2, '0');
-        const s = String(surfSecondsLeft % 60).padStart(2, '0');
-        document.getElementById('surf-timer').textContent = `${m}:${s}`;
-      }
-
-      function applyPhaseVisuals() {
-        const p = BREATH_MODES[breathMode][phaseIdx];
+      function applyStandardPhaseVisuals() {
+        const p = STANDARD_MODES[breathMode][phaseIdx];
         const circle = document.getElementById('breath-circle');
+        circle.classList.remove('hold-mode');
         document.getElementById('breath-phase').textContent = p.name;
         document.getElementById('breath-sec').textContent = `${phaseSecLeft}s`;
         circle.style.transitionDuration = `${p.sec}s`;
         circle.style.transform = `scale(${p.scale})`;
       }
 
+      function applyHormesisVisuals() {
+        const circle = document.getElementById('breath-circle');
+        const phaseEl = document.getElementById('breath-phase');
+        const secEl = document.getElementById('breath-sec');
+        const msBox = document.getElementById('hormesis-milestones');
+        const endHoldBox = document.getElementById('hormesis-hold-action');
+
+        if (hormesis.stage === 'breathe') {
+          circle.classList.remove('hold-mode');
+          msBox.classList.add('hidden');
+          endHoldBox.classList.add('hidden');
+          const isIn = hormesis.subPhase === 'inhale';
+          phaseEl.textContent = isIn ? 'Inhale' : 'Exhale';
+          secEl.textContent = `Breath ${hormesis.breathCount} of 30`;
+          circle.style.transitionDuration = '1.9s';
+          circle.style.transform = isIn ? 'scale(1.55)' : 'scale(0.88)';
+          document.getElementById('surf-timer').textContent = `${hormesis.breathCount}/30`;
+        } else if (hormesis.stage === 'hold') {
+          circle.classList.add('hold-mode');
+          msBox.classList.remove('hidden');
+          endHoldBox.classList.remove('hidden');
+          phaseEl.textContent = 'Breath Hold';
+          secEl.textContent = 'Relax & hold empty';
+          circle.style.transitionDuration = '0.8s';
+          circle.style.transform = 'scale(0.92)';
+          document.getElementById('surf-timer').textContent = formatMMSS(hormesis.holdElapsed);
+          document.getElementById('ms-60').classList.toggle('reached', hormesis.holdElapsed >= 60);
+          document.getElementById('ms-120').classList.toggle('reached', hormesis.holdElapsed >= 120);
+        } else if (hormesis.stage === 'recovery') {
+          circle.classList.remove('hold-mode');
+          msBox.classList.add('hidden');
+          endHoldBox.classList.add('hidden');
+          phaseEl.textContent = 'Recovery Hold';
+          secEl.textContent = `Deep inhale • ${hormesis.recoverySecLeft}s`;
+          circle.style.transitionDuration = '1.5s';
+          circle.style.transform = 'scale(1.58)';
+          document.getElementById('surf-timer').textContent = formatMMSS(hormesis.recoverySecLeft);
+        } else if (hormesis.stage === 'done') {
+          circle.classList.remove('hold-mode');
+          msBox.classList.add('hidden');
+          endHoldBox.classList.add('hidden');
+          phaseEl.textContent = '3 Rounds Done';
+          secEl.textContent = 'Reset complete';
+          circle.style.transitionDuration = '0.6s';
+          circle.style.transform = 'scale(1)';
+        }
+        updateHormesisHUD();
+      }
+
       function startOrPauseSurf() {
         const startBtn = document.getElementById('surf-start-btn');
+
         if (surfRunning) {
           surfRunning = false;
           clearInterval(surfInterval);
@@ -1656,23 +2214,97 @@
           return;
         }
 
-        if (surfSecondsLeft <= 0) surfSecondsLeft = 180;
         surfRunning = true;
         startBtn.textContent = 'Pause';
         document.getElementById('celebration-banner').classList.remove('show');
 
+        if (breathMode === 'hormesis') {
+          if (hormesis.stage === 'idle' || hormesis.stage === 'done') {
+            hormesis = {
+              round: 1, maxRounds: 3, stage: 'breathe',
+              breathCount: 1, subPhase: 'inhale', subSecLeft: 2,
+              holdElapsed: 0, recoverySecLeft: 15
+            };
+            applyHormesisVisuals();
+            playBreathCue('inhale', 2);
+          }
+
+          clearInterval(surfInterval);
+          surfInterval = setInterval(() => {
+            if (!surfRunning) return;
+
+            if (hormesis.stage === 'breathe') {
+              hormesis.subSecLeft--;
+              if (hormesis.subSecLeft <= 0) {
+                if (hormesis.subPhase === 'inhale') {
+                  hormesis.subPhase = 'exhale';
+                  hormesis.subSecLeft = 2;
+                  applyHormesisVisuals();
+                  playBreathCue('exhale', 2);
+                } else {
+                  if (hormesis.breathCount >= 30) {
+                    // Transition to Breath-Hold Stopwatch
+                    hormesis.stage = 'hold';
+                    hormesis.holdElapsed = 0;
+                    applyHormesisVisuals();
+                    playBreathCue('hold', 1);
+                  } else {
+                    hormesis.breathCount++;
+                    hormesis.subPhase = 'inhale';
+                    hormesis.subSecLeft = 2;
+                    applyHormesisVisuals();
+                    playBreathCue('inhale', 2);
+                  }
+                }
+              }
+            } else if (hormesis.stage === 'hold') {
+              hormesis.holdElapsed++;
+              applyHormesisVisuals();
+              if (hormesis.holdElapsed === 60 || hormesis.holdElapsed === 120) {
+                playBreathCue('hold', 1);
+              }
+            } else if (hormesis.stage === 'recovery') {
+              hormesis.recoverySecLeft--;
+              if (hormesis.recoverySecLeft <= 0) {
+                if (hormesis.round >= hormesis.maxRounds) {
+                  hormesis.stage = 'done';
+                  surfRunning = false;
+                  clearInterval(surfInterval);
+                  startBtn.textContent = 'Start';
+                  applyHormesisVisuals();
+                  playBreathCue('complete', 1.5);
+                  showToast('Hormesis 3 rounds complete!');
+                } else {
+                  hormesis.round++;
+                  hormesis.stage = 'breathe';
+                  hormesis.breathCount = 1;
+                  hormesis.subPhase = 'inhale';
+                  hormesis.subSecLeft = 2;
+                  applyHormesisVisuals();
+                  playBreathCue('inhale', 2);
+                }
+              } else {
+                applyHormesisVisuals();
+              }
+            }
+          }, 1000);
+          return;
+        }
+
+        // Standard Modes: Box (4-4-4-4) & Downshift (4-7-8)
+        if (surfSecondsLeft <= 0) surfSecondsLeft = 180;
         if (surfSecondsLeft === 180) {
           phaseIdx = 0;
-          phaseSecLeft = BREATH_MODES[breathMode][0].sec;
-          applyPhaseVisuals();
-          playChime(BREATH_MODES[breathMode][0].freq);
+          phaseSecLeft = STANDARD_MODES[breathMode][0].sec;
+          applyStandardPhaseVisuals();
+          playBreathCue(STANDARD_MODES[breathMode][0].type, STANDARD_MODES[breathMode][0].sec);
         }
 
         clearInterval(surfInterval);
         surfInterval = setInterval(() => {
           if (!surfRunning) return;
           surfSecondsLeft--;
-          updateSurfTimerUI();
+          document.getElementById('surf-timer').textContent = formatMMSS(surfSecondsLeft);
 
           if (surfSecondsLeft <= 0) {
             surfRunning = false;
@@ -1680,41 +2312,89 @@
             document.getElementById('breath-phase').textContent = 'Complete';
             document.getElementById('breath-sec').textContent = 'Wave passed';
             startBtn.textContent = 'Start';
-            playChime(523.25);
-            showToast('3 minutes complete! Tap Log Craving Crushed.');
+            playBreathCue('complete', 1.5);
+            showToast('3-minute surf complete! Tap Craving Crushed.');
             return;
           }
 
           phaseSecLeft--;
           if (phaseSecLeft <= 0) {
-            const phases = BREATH_MODES[breathMode];
+            const phases = STANDARD_MODES[breathMode];
             phaseIdx = (phaseIdx + 1) % phases.length;
             phaseSecLeft = phases[phaseIdx].sec;
-            applyPhaseVisuals();
-            playChime(phases[phaseIdx].freq);
+            applyStandardPhaseVisuals();
+            playBreathCue(phases[phaseIdx].type, phases[phaseIdx].sec);
           } else {
             document.getElementById('breath-sec').textContent = `${phaseSecLeft}s`;
           }
         }, 1000);
       }
 
+      function endHormesisHold() {
+        if (hormesis.stage !== 'hold') return;
+        const held = hormesis.holdElapsed;
+        if (held > state.hormesisBestHold) {
+          state.hormesisBestHold = held;
+          saveState();
+        }
+        showToast(`Round ${hormesis.round} hold: ${formatMMSS(held)} — Deep recovery inhale!`);
+        hormesis.stage = 'recovery';
+        hormesis.recoverySecLeft = 15;
+        applyHormesisVisuals();
+        playBreathCue('inhale', 2.5);
+      }
+
       function resetSurf() {
         surfRunning = false;
         clearInterval(surfInterval);
-        surfSecondsLeft = 180;
-        phaseIdx = 0;
-        phaseSecLeft = BREATH_MODES[breathMode][0].sec;
-        updateSurfTimerUI();
         document.getElementById('surf-start-btn').textContent = 'Start';
         document.getElementById('breath-phase').textContent = 'Ready';
         document.getElementById('breath-sec').textContent = 'Tap Start';
         const circle = document.getElementById('breath-circle');
+        circle.classList.remove('hold-mode');
         circle.style.transitionDuration = '0.3s';
         circle.style.transform = 'scale(1)';
+
+        document.getElementById('hormesis-milestones').classList.add('hidden');
+        document.getElementById('hormesis-hold-action').classList.add('hidden');
+
+        if (breathMode === 'hormesis') {
+          document.getElementById('hormesis-hud').classList.remove('hidden');
+          document.getElementById('breath-subtitle').textContent = '3 rounds: 30 rapid breaths → empty hold → 15s recovery.';
+          hormesis = {
+            round: 1, maxRounds: 3, stage: 'idle',
+            breathCount: 0, subPhase: 'inhale', subSecLeft: 2,
+            holdElapsed: 0, recoverySecLeft: 15
+          };
+          document.getElementById('surf-timer').textContent = '0/30';
+          updateHormesisHUD();
+        } else {
+          document.getElementById('hormesis-hud').classList.add('hidden');
+          document.getElementById('breath-subtitle').textContent = 'Urges peak and fade in ~3 mins. Breathe through the wave.';
+          surfSecondsLeft = 180;
+          phaseIdx = 0;
+          phaseSecLeft = STANDARD_MODES[breathMode][0].sec;
+          document.getElementById('surf-timer').textContent = '03:00';
+        }
+      }
+
+      function renderCravingTriggers() {
+        const container = document.getElementById('craving-trigger-chips');
+        container.innerHTML = CRAVING_TRIGGERS.map((t) => {
+          const active = selectedCravingTrigger === t;
+          return `<button type="button" class="chip${active ? ' active' : ''}" data-ctrig="${t}">${t}</button>`;
+        }).join('');
+
+        container.querySelectorAll('.chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCravingTrigger = btn.dataset.ctrig;
+            renderCravingTriggers();
+          });
+        });
       }
 
       /* ---------------------------------------------------------
-         7. JOURNAL TAB
+         8. JOURNAL TAB
          --------------------------------------------------------- */
       function renderJournal() {
         const dayInfo = getDayInfo();
@@ -1722,7 +2402,6 @@
         document.getElementById('journal-auto-meta').textContent =
           `${formatShortDate(getLocalDateStr(0))} • ${dayInfo.badge} • ${step.mg} Patch`;
 
-        // Composer Chips
         const chipBox = document.getElementById('journal-chip-selector');
         chipBox.innerHTML = JOURNAL_TAGS.map((tag) => {
           const active = selectedJournalTags.includes(tag);
@@ -1741,7 +2420,6 @@
           });
         });
 
-        // Filter Chips
         const filterBox = document.getElementById('journal-filter-chips');
         const allFilters = ['ALL', ...JOURNAL_TAGS];
         filterBox.innerHTML = allFilters.map((tag) => {
@@ -1820,8 +2498,18 @@
         });
       }
 
+      function buildJournalMarkdown() {
+        const lines = ['# Nicotine Patch Protocol — Journal\n'];
+        state.journalEntries.forEach((e) => {
+          lines.push(`## ${e.dateLabel} (${e.dayLabel} • ${e.stepMg})`);
+          if (e.tags && e.tags.length) lines.push(`**Tags:** ${e.tags.join(', ')}`);
+          lines.push(`\n${e.text}\n\n---\n`);
+        });
+        return lines.join('\n');
+      }
+
       /* ---------------------------------------------------------
-         8. EVENT LISTENERS
+         9. EVENT LISTENERS
          --------------------------------------------------------- */
       // Step Selector
       document.querySelectorAll('.step-btn').forEach((btn) => {
@@ -1832,6 +2520,9 @@
           showToast(`Switched to Step ${state.currentStep} (${STEP_CONFIG[state.currentStep].mg})`);
         });
       });
+
+      // ROI Edit Button -> Open Settings
+      document.getElementById('roi-edit-btn').addEventListener('click', openSettingsModal);
 
       // Log Patch Applied
       document.getElementById('log-patch-btn').addEventListener('click', () => {
@@ -1855,7 +2546,7 @@
         state.patchLogs[todayStr] = { ...(state.patchLogs[todayStr] || {}), sleepStrategy: 'removed' };
         saveState();
         renderSleepGuard();
-        showToast('Marked: Removed before bed');
+        showToast('Marked: Pulled before bed');
       });
 
       document.getElementById('btn-strat-overnight').addEventListener('click', () => {
@@ -1863,10 +2554,9 @@
         state.patchLogs[todayStr] = { ...(state.patchLogs[todayStr] || {}), sleepStrategy: 'overnight' };
         saveState();
         renderSleepGuard();
-        showToast('Marked: Worn overnight');
+        showToast('Marked: Wore overnight');
       });
 
-      // Sleep Rating & Dreams
       document.querySelectorAll('.sleep-rate-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           draftSleep.quality = Number(btn.dataset.rate);
@@ -1903,30 +2593,51 @@
         });
       });
 
-      document.getElementById('audio-toggle-btn').addEventListener('click', () => {
-        audioOn = !audioOn;
-        document.getElementById('audio-toggle-btn').textContent = audioOn ? '🔊 Chime On' : '🔇 Muted';
-        if (audioOn) playChime(440);
-      });
-
       document.getElementById('surf-start-btn').addEventListener('click', startOrPauseSurf);
       document.getElementById('surf-reset-btn').addEventListener('click', resetSurf);
+      document.getElementById('end-hold-btn').addEventListener('click', endHormesisHold);
 
+      // Eyes-Free Commute Audio Toggle
+      document.getElementById('commute-audio-btn').addEventListener('click', () => {
+        commuteAudioOn = !commuteAudioOn;
+        document.getElementById('commute-audio-btn').classList.toggle('active', commuteAudioOn);
+        document.getElementById('commute-audio-status').textContent = commuteAudioOn ? 'On • Glide Cues' : 'Off • Glide Cues';
+        if (commuteAudioOn) playBreathCue('hold', 0.6);
+      });
+
+      // Binaural Drone Toggle & Volume
+      document.getElementById('binaural-btn').addEventListener('click', () => {
+        binauralOn = !binauralOn;
+        if (binauralOn) startBinaural();
+        else stopBinaural();
+        renderBinauralLabels();
+      });
+
+      document.getElementById('binaural-vol-slider').addEventListener('input', (e) => {
+        if (binauralNodes && audioCtx) {
+          binauralNodes.masterGain.gain.setTargetAtTime(parseFloat(e.target.value), audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // Log Craving Crushed
       document.getElementById('log-craving-btn').addEventListener('click', () => {
         state.cravingsCrushed += 1;
-        state.cravingLogs.unshift({ at: new Date().toISOString() });
+        lastCrushedTrigger = selectedCravingTrigger;
+        state.cravingLogs.unshift({ at: new Date().toISOString(), trigger: selectedCravingTrigger });
         state.cravingLogs = state.cravingLogs.slice(0, 200);
         saveState();
         renderProgress();
+        renderROI();
         resetSurf();
         document.querySelectorAll('.decoy-cb').forEach((cb) => (cb.checked = false));
         document.getElementById('celebration-banner').classList.add('show');
-        showToast(`Craving crushed! Total wins: ${state.cravingsCrushed}`);
+        showToast(`Craving crushed (${selectedCravingTrigger})! Wins: ${state.cravingsCrushed}`);
       });
 
       document.getElementById('quick-journal-btn').addEventListener('click', () => {
-        if (!selectedJournalTags.includes('Craving Passed')) {
-          selectedJournalTags.push('Craving Passed');
+        if (!selectedJournalTags.includes('Craving')) selectedJournalTags.push('Craving');
+        if (lastCrushedTrigger && JOURNAL_TAGS.includes(lastCrushedTrigger) && !selectedJournalTags.includes(lastCrushedTrigger)) {
+          selectedJournalTags.push(lastCrushedTrigger);
         }
         switchTab('journal');
         document.getElementById('journal-textarea').focus();
@@ -1946,7 +2657,7 @@
         const ta = document.getElementById('journal-textarea');
         const text = ta.value.trim();
         if (!text && selectedJournalTags.length === 0) {
-          showToast('Write a note or pick a mood tag first');
+          showToast('Write a note or pick a tag first');
           return;
         }
         const dayInfo = getDayInfo();
@@ -1958,7 +2669,7 @@
           dayLabel: dayInfo.badge,
           stepMg: step.mg,
           tags: [...selectedJournalTags],
-          text: text || '(Mood check-in)'
+          text: text || '(Quick check-in)'
         };
         state.journalEntries.unshift(entry);
         saveState();
@@ -1970,19 +2681,40 @@
 
       document.getElementById('journal-search').addEventListener('input', renderJournalFeed);
 
+      // One-Tap Markdown Copy (with execCommand fallback for mobile/iframe compatibility)
+      document.getElementById('copy-md-btn').addEventListener('click', () => {
+        if (state.journalEntries.length === 0) {
+          showToast('No journal entries to copy yet');
+          return;
+        }
+        const md = buildJournalMarkdown();
+        const btn = document.getElementById('copy-md-btn');
+        try {
+          const tempTa = document.createElement('textarea');
+          tempTa.value = md;
+          tempTa.style.position = 'fixed';
+          tempTa.style.opacity = '0';
+          document.body.appendChild(tempTa);
+          tempTa.select();
+          tempTa.setSelectionRange(0, 999999);
+          document.execCommand('copy');
+          document.body.removeChild(tempTa);
+
+          btn.textContent = 'Copied!';
+          showToast('Journal copied as Markdown');
+          setTimeout(() => { btn.textContent = 'Copy .md'; }, 1800);
+        } catch {
+          showToast('Could not copy to clipboard');
+        }
+      });
+
       // Download Journal (.md)
       document.getElementById('download-md-btn').addEventListener('click', () => {
         if (state.journalEntries.length === 0) {
           showToast('No journal entries to export yet');
           return;
         }
-        const lines = ['# Nicotine Patch Protocol — Journal\n'];
-        state.journalEntries.forEach((e) => {
-          lines.push(`## ${e.dateLabel} (${e.dayLabel} • ${e.stepMg})`);
-          if (e.tags && e.tags.length) lines.push(`**Tags:** ${e.tags.join(', ')}`);
-          lines.push(`\n${e.text}\n\n---\n`);
-        });
-        downloadFile(lines.join('\n'), `patch-protocol-journal-${getLocalDateStr(0)}.md`, 'text/markdown');
+        downloadFile(buildJournalMarkdown(), `patch-protocol-journal-${getLocalDateStr(0)}.md`, 'text/markdown');
         showToast('Journal downloaded (.md)');
       });
 
@@ -2001,13 +2733,20 @@
       // Settings Modal
       const settingsModal = document.getElementById('settings-modal');
       const startDateInput = document.getElementById('settings-start-date');
+      const costInput = document.getElementById('settings-cost-tin');
+      const pouchesInput = document.getElementById('settings-pouches-day');
+      const binauralSelect = document.getElementById('settings-binaural-hz');
 
-      document.getElementById('open-settings-btn').addEventListener('click', () => {
+      function openSettingsModal() {
         startDateInput.value = state.startDate;
+        costInput.value = Number(state.costPerTin).toFixed(2);
+        pouchesInput.value = state.pouchesPerDay;
+        binauralSelect.value = String(state.binauralOffsetHz || 4);
         document.getElementById('reset-confirm-box').classList.add('hidden');
         settingsModal.classList.add('open');
-      });
+      }
 
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
       function closeSettings() { settingsModal.classList.remove('open'); }
       document.getElementById('close-settings-btn').addEventListener('click', closeSettings);
       settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) closeSettings(); });
@@ -2017,8 +2756,36 @@
           state.startDate = e.target.value;
           saveState();
           renderAll();
-          showToast('Quit start date updated');
+          showToast('Protocol start date updated');
         }
+      });
+
+      costInput.addEventListener('change', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!isNaN(val) && val >= 0) {
+          state.costPerTin = val;
+          saveState();
+          renderROI();
+          showToast('Cost per tin updated');
+        }
+      });
+
+      pouchesInput.addEventListener('change', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val) && val >= 1) {
+          state.pouchesPerDay = val;
+          saveState();
+          renderROI();
+          showToast('Pouches per day updated');
+        }
+      });
+
+      binauralSelect.addEventListener('change', (e) => {
+        state.binauralOffsetHz = Number(e.target.value) === 6 ? 6 : 4;
+        saveState();
+        renderBinauralLabels();
+        if (binauralOn) startBinaural();
+        showToast(`Binaural offset set to ${state.binauralOffsetHz}Hz`);
       });
 
       document.getElementById('export-json-btn').addEventListener('click', () => {
